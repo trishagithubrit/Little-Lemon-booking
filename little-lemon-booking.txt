@@ -1,0 +1,84 @@
+from pathlib import Path
+from zipfile import ZipFile
+
+# Define the folder and filenames
+base_path = Path("/mnt/data/Little-Lemon-Reservation")
+base_path.mkdir(parents=True, exist_ok=True)
+
+# Create sample contents for each required file
+problem_text = """\
+Problem Explanation:
+The goal is to design a simple and intuitive reservation system for the Little Lemon restaurant website.
+Users should be able to easily book a table by selecting a date, time, number of diners, and entering their contact information.
+"""
+
+persona_text = """\
+Persona:
+Name: Priya Sharma
+Age: 32
+Gender: Female
+Occupation: Marketing Manager
+Bio: Priya lives in Mumbai, works full-time, and often dines out with friends or family on weekends.
+Needs: Easy table reservation, mobile-friendly interface, quick confirmation.
+Frustrations: Complicated forms, lack of booking confirmation, unresponsive UI.
+"""
+
+journey_map_text = """\
+Journey Map:
+Persona: Priya Sharma
+Expectations: Fast booking, confirmation message, mobile responsiveness
+
+Steps:
+1. Visit the website
+2. Navigate to Reserve Table
+3. Choose date, time, number of diners
+4. Enter contact details
+5. Submit form and receive confirmation
+
+Doing: Browsing website
+Thinking: "I hope this won't take long"
+Saying: "Just need a quick table booking"
+Feeling: Hopeful, then satisfied
+
+Opportunities: Autofill contact info, persistent confirmation screen
+Next Steps: Build high-fidelity prototype based on wireframe
+"""
+
+wireframe_text = """\
+Wireframe Elements:
+- Date Picker
+- Time Selector
+- Number of Diners Dropdown
+- Submit Button
+- Contact Form (Name, Email/Phone)
+"""
+
+prototype_text = """\
+Prototype Description:
+High-fidelity prototype contains styled form with fields:
+- Date, Time, Diners (dropdowns)
+- Name and Contact fields
+- Submit button with interaction feedback (color change)
+Design adheres to Little Lemon branding: colors, fonts, imagery.
+"""
+
+# Save all files
+files = {
+    "problem-explanation.txt": problem_text,
+    "persona.txt": persona_text,
+    "journey-map.txt": journey_map_text,
+    "wireframe.txt": wireframe_text,
+    "prototype.txt": prototype_text,
+}
+
+for filename, content in files.items():
+    with open(base_path / filename, "w") as f:
+        f.write(content)
+
+# Create ZIP file
+zip_path = "/mnt/data/Little-Lemon-Reservation.zip"
+with ZipFile(zip_path, 'w') as zipf:
+    for file in base_path.iterdir():
+        zipf.write(file, arcname=file.name)
+
+zip_path
